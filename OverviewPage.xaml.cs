@@ -15,7 +15,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using VM.Core;
 
-namespace UC10
+namespace UC10VisionSoftware
 {
     /// <summary>
     /// Interaction logic for UserControl1.xaml
@@ -29,12 +29,12 @@ namespace UC10
 
         public void UpdateCamera(int camera)
         {
-            VmProcedure vmProcedure = (VmProcedure)VmSolution.Instance["Flow1"]; //check Uncut befoe 
+            VmProcedure vmProcedure = (VmProcedure)VmSolution.Instance["Flow1"]; //check Uncut before 
             VmProcedure vmProcedure1 = (VmProcedure)VmSolution.Instance["Flow2"]; //check Cut Weld
             VmProcedure vmProcedure2 = (VmProcedure)VmSolution.Instance["Flow3"]; //Indexer A 1st check
-            VmProcedure vmProcedure3 = (VmProcedure)VmSolution.Instance["Flow4"]; //Indexer A 2nd check
-            VmProcedure vmProcedure4 = (VmProcedure)VmSolution.Instance["Flow5"]; //Indexer B surface check?
-            VmProcedure vmProcedure5 = (VmProcedure)VmSolution.Instance["Flow6"]; //Output Station
+            VmProcedure vmProcedure3 = (VmProcedure)VmSolution.Instance["Flow4"]; //Surface Check
+            VmProcedure vmProcedure4 = (VmProcedure)VmSolution.Instance["Flow5"]; //Output Station
+            VmProcedure vmProcedure5 = (VmProcedure)VmSolution.Instance["Flow6"]; //Indexer A 2nd check
 
             var ioNameInfos = vmProcedure?.ModuResult?.GetAllOutputNameInfo(); //flow1
             var ioNameInfos1 = vmProcedure1?.ModuResult?.GetAllOutputNameInfo(); //flow2
@@ -42,7 +42,7 @@ namespace UC10
             var ioNameInfos3 = vmProcedure3?.ModuResult?.GetAllOutputNameInfo(); //flow4
             var ioNameInfos4 = vmProcedure4?.ModuResult?.GetAllOutputNameInfo(); //flow5
             var ioNameInfos5 = vmProcedure5?.ModuResult?.GetAllOutputNameInfo(); //flow6
-            
+
             //test this, not yet test for this 
             Application.Current.Dispatcher.Invoke(() =>
             {
@@ -90,29 +90,10 @@ namespace UC10
                         break;
 
                     case 3:
-                        ImageControl_1.ImageSource = VmSolution.Instance["@Flow3.[Display].%OutputImage%"];
+                        ImageControl_2.ImageSource = VmSolution.Instance["@Flow3.[Display].%OutputImage%"];
                         if (ioNameInfos2 != null)
                         {
                             string result = GetOutputStringSafe(vmProcedure2.ModuResult, ioNameInfos2[0].Name);
-                            if (result == "1")
-                            {
-                                ResultBadge_1.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#339995"));
-                                ResultText_1.Text = "OK";
-                            }
-                            else if (result == "2")
-                            {
-                                ResultBadge_1.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E07A6A"));
-                                ResultText_1.Text = "NG";
-                            }
-                        }
-                        //UpdateOverallResult(); no use this, does not have a final result
-                        break;
-
-                    case 4:
-                        ImageControl_3.ImageSource = VmSolution.Instance["@Flow4.[Display].%Image0%"];
-                        if (ioNameInfos3 != null)
-                        {
-                            string result = GetOutputStringSafe(vmProcedure3.ModuResult, ioNameInfos3[1].Name);
                             if (result == "1")
                             {
                                 ResultBadge_2.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#339995"));
@@ -124,14 +105,14 @@ namespace UC10
                                 ResultText_2.Text = "NG";
                             }
                         }
-                        //UpdateOverallResult(); hwliaoohhh
+                        //UpdateOverallResult(); no use this, does not have a final result
                         break;
 
-                    case 5:
-                        ImageControl_4.ImageSource = VmSolution.Instance["@Flow5.[Display].%OutputImage%"]; //flow4
-                        if (ioNameInfos4 != null)
+                    case 4:
+                        ImageControl_3.ImageSource = VmSolution.Instance["@Flow6.[Display].%OutputImage%"];
+                        if (ioNameInfos5 != null)
                         {
-                            string result = GetOutputStringSafe(vmProcedure4.ModuResult, ioNameInfos4[0].Name);
+                            string result = GetOutputStringSafe(vmProcedure5.ModuResult, ioNameInfos5[1].Name);
                             if (result == "1")
                             {
                                 ResultBadge_3.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#339995"));
@@ -143,14 +124,14 @@ namespace UC10
                                 ResultText_3.Text = "NG";
                             }
                         }
-                        //UpdateOverallResult();                                                     
+                        //UpdateOverallResult(); hwliaoohhh
                         break;
 
-                    case 6:
-                        ImageControl_2.ImageSource = VmSolution.Instance["@Flow6.[Display].%OutputImage%"];
-                        if (ioNameInfos5 != null)
+                    case 5:
+                        ImageControl_4.ImageSource = VmSolution.Instance["@Flow4.[Display].%OutputImage%"]; //flow4
+                        if (ioNameInfos3 != null)
                         {
-                            string result = GetOutputStringSafe(vmProcedure5.ModuResult, ioNameInfos5[0].Name);
+                            string result = GetOutputStringSafe(vmProcedure3.ModuResult, ioNameInfos3[0].Name);
                             if (result == "1")
                             {
                                 ResultBadge_4.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#339995"));
@@ -162,14 +143,33 @@ namespace UC10
                                 ResultText_4.Text = "NG";
                             }
                         }
+                        //UpdateOverallResult();                                                     
+                        break;
+
+                    case 6:
+                        ImageControl_5.ImageSource = VmSolution.Instance["@Flow5.[Display].%OutputImage%"];
+                        if (ioNameInfos4 != null)
+                        {
+                            string result = GetOutputStringSafe(vmProcedure4.ModuResult, ioNameInfos4[0].Name);
+                            if (result == "1")
+                            {
+                                ResultBadge_5.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#339995"));
+                                ResultText_5.Text = "OK";
+                            }
+                            else if (result == "2")
+                            {
+                                ResultBadge_5.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E07A6A"));
+                                ResultText_5.Text = "NG";
+                            }
+                        }
                         break;
                 }//UpdateOverallResult1(); //if need wait five image results, then call function at here and remove the function calling in every case
             });
         }
-        
+
         private void UpdateOverallResult()
         {
-            bool hasNg = 
+            bool hasNg =
                 ResultText_0.Text == "NG" ||
                 ResultText_1.Text == "NG" ||
                 ResultText_2.Text == "NG" ||
@@ -198,12 +198,12 @@ namespace UC10
             try
             {
                 var output = moduResult?.GetOutputString(name);
-                if(output?.astStringVal != null && output.astStringVal.Length > 0)
+                if (output?.astStringVal != null && output.astStringVal.Length > 0)
                 {
                     return output.astStringVal[0]?.strValue;
                 }
             }
-            catch 
+            catch
             {
                 //silently ignore
             }
