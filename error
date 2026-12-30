@@ -1,0 +1,110 @@
+Something went wrong with the install.
+
+You can troubleshoot the package failures by:
+
+    1. Search for solutions using the search URL below for each package failure
+    2. Modify your selections for the affected workloads or components and then retry the installation
+    3. Remove the product from your machine and then install again
+
+If the issue has already been reported on the Developer Community, you can find solutions or workarounds there. If the issue has not been reported, we encourage you to create a new issue so that other developers will be able to find solutions or workarounds. You can create a new issue from within the Visual Studio Installer in the upper-right hand corner using the "Provide feedback" button.
+
+================================================================================
+
+Package 'Microsoft.Net.CoreUWP,version=1.1.56' failed to download from 'https://download.visualstudio.microsoft.com/download/pr/c4b27e41-82a3-4588-81a8-bc08fb69eac0/8ef24c5633c62c45973354f3cdd84da09593d82df56b89f76170d68d3d4a7822/cab1.cab'.
+    Search URL
+        https://aka.ms/VSSetupErrorReports?q=PackageId=Microsoft.Net.CoreUWP;PackageAction=DownloadPackage;ReturnCode=0x80131500
+    Details
+        An error occured during serialization.
+    Impacted workloads
+        WinUI application development (Microsoft.VisualStudio.Workload.Universal,version=18.9.11915.232,productarch=x64)
+    Impacted components
+        .NET WinUI app development prerequisites (Microsoft.VisualStudio.ComponentGroup.WindowsAppDevelopment.Prerequisites,version=18.13.12501.278)
+        .NET WinUI app development tools (Microsoft.VisualStudio.Component.WindowsAppSdkSupport.CSharp,version=18.13.12514.329)
+
+--------------------------------------------------------------------------------
+
+Package 'Microsoft.ML.ModelBuilder,version=18.0.0.2615401' failed to download from 'https://download.visualstudio.microsoft.com/download/pr/4c26ccd0-4528-45dc-aa5c-72c557a58703/ec7f04a83075be7163652923ba002a61d0e64c96d9cb87603cd48968befb8f37/Microsoft.ML.ModelBuilder.vsix'.
+    Search URL
+        https://aka.ms/VSSetupErrorReports?q=PackageId=Microsoft.ML.ModelBuilder;PackageAction=DownloadPackage;ReturnCode=0x80131500
+    Details
+        An error occured during serialization.
+    Impacted workloads
+        .NET desktop development (Microsoft.VisualStudio.Workload.ManagedDesktop,version=18.13.12501.278,productarch=x64)
+    Impacted components
+        ML.NET Model Builder (Microsoft.VisualStudio.Component.DotNetModelBuilder,version=18.13.12501.278)
+
+--------------------------------------------------------------------------------
+
+Package 'Microsoft.CodeAnalysis.VisualStudio.ServiceHub.Setup.x64,version=5.13.0.2658003,productarch=x64' failed to download from 'https://download.visualstudio.microsoft.com/download/pr/179bc6cc-99a2-4286-a3de-a1a8cdba033e/a9d43efeb62e5ab8c5c84f370129153ddc385030c68a697cadeabec9258c9cc6/Roslyn.VisualStudio.ServiceHub.Setup.x64.vsix'.
+    Search URL
+        https://aka.ms/VSSetupErrorReports?q=PackageId=Microsoft.CodeAnalysis.VisualStudio.ServiceHub.Setup.x64;PackageAction=DownloadPackage;ReturnCode=0x80131500
+    Details
+        An error occured during serialization.
+    Impacted workloads
+        .NET desktop development (Microsoft.VisualStudio.Workload.ManagedDesktop,version=18.13.12501.278,productarch=x64)
+        ASP.NET and web development (Microsoft.VisualStudio.Workload.NetWeb,version=18.13.12501.278,productarch=x64)
+        Azure and AI development (Microsoft.VisualStudio.Workload.Azure,version=18.13.12501.278)
+        Data storage and processing (Microsoft.VisualStudio.Workload.Data,version=18.13.12501.278)
+        Microsoft 365 development (Microsoft.VisualStudio.Workload.Office,version=18.13.12501.278)
+        Node.js development (Microsoft.VisualStudio.Workload.Node,version=18.13.12501.278)
+        Visual Studio extension development (Microsoft.VisualStudio.Workload.VisualStudioExtension,version=18.9.11915.232)
+        WinUI application development (Microsoft.VisualStudio.Workload.Universal,version=18.9.11915.232,productarch=x64)
+    Impacted components
+        .NET Compiler Platform SDK (Microsoft.Component.CodeAnalysis.SDK,version=18.13.12501.278)
+        .NET Copilot Skills (ComponentGroup.Copilot.DotNet.Skills,version=18.13.12501.278)
+        .NET Debugging with WSL (Microsoft.VisualStudio.Component.WslDebugging,version=18.13.12501.278)
+        .NET desktop development tools (Microsoft.VisualStudio.Component.ManagedDesktop.Prerequisites,version=18.13.12501.278)
+        .NET Framework 4.7.2 development tools (Microsoft.Net.ComponentGroup.DevelopmentPrerequisites,version=18.13.12501.278)
+        .NET profiling tools (Microsoft.VisualStudio.Component.DiagnosticTools,version=18.13.12501.278)
+        .NET WinUI app development prerequisites (Microsoft.VisualStudio.ComponentGroup.WindowsAppDevelopment.Prerequisites,version=18.13.12501.278)
+        .NET WinUI app development tools (Microsoft.VisualStudio.Component.WindowsAppSdkSupport.CSharp,version=18.13.12514.329)
+        ASP.NET and web development prerequisites (Microsoft.VisualStudio.Component.Web,version=18.13.12501.278)
+        ASP.NET and web development prerequisites (Microsoft.VisualStudio.ComponentGroup.Web,version=18.13.12501.278)
+        Azure Data Lake and Stream Analytics Tools (Out of support) (Microsoft.Component.Azure.DataLake.Tools,version=18.13.12501.278)
+        Azure development prerequisites (Microsoft.VisualStudio.ComponentGroup.Azure.Prerequisites,version=18.13.12501.278)
+        Azure Skills (ComponentGroup.Copilot.Azure.Skills,version=18.13.12501.278)
+        Azure WebJobs Tools (Component.Microsoft.VisualStudio.Web.AzureFunctions,version=18.13.12501.278)
+        Blend for Visual Studio (Microsoft.ComponentGroup.Blend,version=18.13.12501.278)
+        C# and Visual Basic (Microsoft.VisualStudio.Component.Roslyn.LanguageServices,version=18.13.12501.278)
+        ClickOnce Publishing (Microsoft.Component.ClickOnce,version=18.13.12501.278)
+        Cloud tools for web development (Microsoft.VisualStudio.ComponentGroup.Web.CloudTools,version=18.13.12501.278)
+        Data sources for SQL Server support (Microsoft.VisualStudio.Component.SQL.DataSources,version=18.13.12501.278)
+        Development tools for .NET (Microsoft.NetCore.Component.DevelopmentTools,version=18.13.12501.278)
+        Development tools for Azure Functions and Azure WebJobs (Microsoft.VisualStudio.ComponentGroup.AzureFunctions,version=18.13.12501.278)
+        Entity Framework 6 tools (Microsoft.VisualStudio.Component.EntityFramework,version=18.13.12501.278)
+        F# language support (Microsoft.VisualStudio.Component.FSharp,version=18.13.12501.278)
+        F# language support for web projects (Microsoft.VisualStudio.Component.FSharp.WebTemplates,version=18.13.12501.278)
+        GitHub Copilot (Component.VisualStudio.GitHub.Copilot,version=18.13.12501.278)
+        GitHub Copilot modernization (Component.Microsoft.NET.AppModernization,version=18.13.12501.278)
+        GitHub Copilot modernization (ComponentGroup.Microsoft.NET.AppModernization,version=18.13.12501.278)
+        IIS Express  (Microsoft.VisualStudio.Component.IISExpress,version=18.13.12501.278)
+        Image and 3D model editors (Microsoft.VisualStudio.Component.Graphics,version=18.13.12501.278)
+        JavaScript and TypeScript language support (Microsoft.VisualStudio.Component.JavaScript.TypeScript,version=18.13.12501.278)
+        Just-In-Time debugger (Microsoft.VisualStudio.Component.Debugger.JustInTime,version=18.13.12501.278)
+        Managed Desktop Workload Core (Microsoft.VisualStudio.Component.ManagedDesktop.Core,version=18.13.12501.278)
+        Node.js development tools (Microsoft.VisualStudio.Component.Node.Tools,version=18.13.12501.278)
+        NuGet package manager (Microsoft.VisualStudio.Component.NuGet,version=18.13.12501.278)
+        Office Developer Tools for Visual Studio (Microsoft.VisualStudio.Component.Sharepoint.Tools,version=18.13.12501.278)
+        Razor Language Services (Component.Microsoft.VisualStudio.RazorExtension,version=18.13.12501.278)
+        SQL Server Data Tools (Microsoft.VisualStudio.Component.SQL.SSDT,version=18.13.12501.278)
+        Text Template Transformation (Microsoft.VisualStudio.Component.TextTemplating,version=18.13.12501.278)
+        Visual Studio extension development prerequisites (Microsoft.VisualStudio.ComponentGroup.VisualStudioExtension.Prerequisites,version=18.13.12514.329)
+        Visual Studio SDK (Microsoft.VisualStudio.Component.VSSDK,version=18.13.12501.278)
+        Visual Studio Tools for Office (VSTO) (Microsoft.VisualStudio.Component.TeamOffice,version=18.13.12501.278)
+        Web development tools for .NET (Microsoft.NetCore.Component.Web,version=18.13.12501.278)
+        Windows Communication Foundation (Microsoft.VisualStudio.Component.Wcf.Tooling,version=18.13.12501.278)
+        Windows Workflow Foundation (Microsoft.VisualStudio.Component.Workflow,version=18.13.12501.278)
+        WinForms Copilot Skills (ComponentGroup.Copilot.WinForms.Skills,version=18.13.12501.278)
+
+--------------------------------------------------------------------------------
+
+Package 'Microsoft.VisualStudio.DotNetNative.ILC,version=18.9.11915.232' failed to download from 'https://download.visualstudio.microsoft.com/download/pr/7073b041-c2da-4519-b180-bc9dfc5989a0/b665b0a5652caf2ae7b963d116cf9751c94cbf26d8918dde5f3dca945d620333/cab2.cab'.
+    Search URL
+        https://aka.ms/VSSetupErrorReports?q=PackageId=Microsoft.VisualStudio.DotNetNative.ILC;PackageAction=DownloadPackage;ReturnCode=0x80131500
+    Details
+        An error occured during serialization.
+    Impacted workloads
+        WinUI application development (Microsoft.VisualStudio.Workload.Universal,version=18.9.11915.232,productarch=x64)
+    Impacted components
+        .NET Native (Microsoft.Component.NetFX.Native,version=18.13.12501.278)
+        .NET Native and .NET Standard (Microsoft.VisualStudio.ComponentGroup.UWP.NetCoreAndStandard,version=18.13.12501.278)
