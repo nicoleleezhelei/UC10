@@ -1,0 +1,241 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Controls="clr-namespace:VM.Controls;assembly=VM.Controls"
+    xmlns:Lang="clr-namespace:Apps.Localization;assembly=Apps.Localization"
+    xmlns:Color="clr-namespace:Apps.ColorFun;assembly=Apps.ColorFun"
+    xmlns:controls="clr-namespace:VMControls.WPF.Release.Front;assembly=VMControls.WPF.Release"
+    xmlns:av="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="av"
+    x:Class="UC10VisionSoftware.OverviewPage"
+    x:Name="PlatformSDKForm"
+    BorderBrush="#FF212121"
+    FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <BooleanToVisibilityConverter x:Key="bool2VisibilityConverter" />
+
+            <!-- Station card: border turns red when its Tag (result text) is NG -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="Background" Value="#232626" />
+                <Setter Property="BorderBrush" Value="#343838" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Margin" Value="5" />
+                <Setter Property="Padding" Value="8" />
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="NG">
+                        <Setter Property="BorderBrush" Value="#E07A6A" />
+                        <Setter Property="Background" Value="#2E2423" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="StepBox" TargetType="Border">
+                <Setter Property="Width" Value="30" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Background" Value="#1B1E1E" />
+                <Setter Property="Margin" Value="0,0,10,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="StepText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="#4FC9C1" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="Title" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="#E8E8E6" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+            <Style x:Key="Station" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="#8F9190" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+            <Style x:Key="Badge" TargetType="Border">
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="MinWidth" Value="62" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Margin" Value="10,0,0,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="BadgeText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid x:Name="rootElement" Background="#1B1E1E">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== HEADER ===== -->
+            <Border Grid.ColumnSpan="3" Background="#232626" CornerRadius="8" Margin="5,0,5,5" Padding="18,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="10" Height="10" Fill="#4FC9C1" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="Live product trace" FontSize="13" Foreground="#8F9190" />
+                        </StackPanel>
+                        <TextBlock x:Name="SerialText" Text="Recipe: getfromplc" FontSize="24" FontWeight="Bold" Foreground="#E8E8E6" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Overall result" FontSize="16" Foreground="#8F9190" VerticalAlignment="Center" Margin="0,0,14,0" />
+                        <Border x:Name="OverallResultBadge" Background="#6B6D6C" CornerRadius="6" Padding="20,4" Height="58" MinWidth="170">
+                            <TextBlock x:Name="OverallResultText" Text="PASS" FontSize="30" FontWeight="Bold" Foreground="#0C1F1E" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ===== 1 ===== -->
+            <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Tag="{Binding Text, ElementName=ResultText_0}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="2,0,0,8">
+                        <Border DockPanel.Dock="Left" Style="{StaticResource StepBox}">
+                            <TextBlock Text="1" Style="{StaticResource StepText}" />
+                        </Border>
+                        <Border x:Name="ResultBadge_0" DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="#339995">
+                            <TextBlock x:Name="ResultText_0" Text="OK" Foreground="#0C1F1E" Style="{StaticResource BadgeText}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Uncut strap check (before)" Style="{StaticResource Title}" />
+                            <TextBlock Text="Cut and Clean Station" Style="{StaticResource Station}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Background="#121414">
+                        <controls:ImageControl x:Name="ImageControl_0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Size="545,372" />
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== 2 ===== -->
+            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Tag="{Binding Text, ElementName=ResultText_1}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="2,0,0,8">
+                        <Border DockPanel.Dock="Left" Style="{StaticResource StepBox}">
+                            <TextBlock Text="2" Style="{StaticResource StepText}" />
+                        </Border>
+                        <Border x:Name="ResultBadge_1" DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="#339995">
+                            <TextBlock x:Name="ResultText_1" Text="OK" Foreground="#0C1F1E" Style="{StaticResource BadgeText}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Uncut strap check (after)" Style="{StaticResource Title}" />
+                            <TextBlock Text="Cut And Clean Station" Style="{StaticResource Station}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Background="#121414">
+                        <controls:ImageControl x:Name="ImageControl_1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Size="545,372" />
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== 3 ===== -->
+            <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" Tag="{Binding Text, ElementName=ResultText_2}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="2,0,0,8">
+                        <Border DockPanel.Dock="Left" Style="{StaticResource StepBox}">
+                            <TextBlock Text="3" Style="{StaticResource StepText}" />
+                        </Border>
+                        <Border x:Name="ResultBadge_2" DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="#339995">
+                            <TextBlock x:Name="ResultText_2" Text="OK" Foreground="#0C1F1E" Style="{StaticResource BadgeText}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Hook Tap Presence" Style="{StaticResource Title}" />
+                            <TextBlock Text="Indexer A Station" Style="{StaticResource Station}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Background="#121414">
+                        <controls:ImageControl x:Name="ImageControl_2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Size="545,372" />
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== 4 ===== -->
+            <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource Card}" Tag="{Binding Text, ElementName=ResultText_3}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="2,0,0,8">
+                        <Border DockPanel.Dock="Left" Style="{StaticResource StepBox}">
+                            <TextBlock Text="4" Style="{StaticResource StepText}" />
+                        </Border>
+                        <Border x:Name="ResultBadge_3" DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="#339995">
+                            <TextBlock x:Name="ResultText_3" Text="OK" Foreground="#0C1F1E" Style="{StaticResource BadgeText}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Strap And Hook Tap Alignment" Style="{StaticResource Title}" />
+                            <TextBlock Text="Indexer A station" Style="{StaticResource Station}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Background="#121414">
+                        <controls:ImageControl x:Name="ImageControl_3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Size="545,372" />
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== 5 ===== -->
+            <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Card}" Tag="{Binding Text, ElementName=ResultText_4}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="2,0,0,8">
+                        <Border DockPanel.Dock="Left" Style="{StaticResource StepBox}">
+                            <TextBlock Text="5" Style="{StaticResource StepText}" />
+                        </Border>
+                        <Border x:Name="ResultBadge_4" DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="#E07A6A">
+                            <TextBlock x:Name="ResultText_4" Text="NG" Foreground="#3D0F08" Style="{StaticResource BadgeText}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Hook Tap Orientation" Style="{StaticResource Title}" />
+                            <TextBlock Text="Indexer B Station" Style="{StaticResource Station}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Background="#121414">
+                        <controls:ImageControl x:Name="ImageControl_4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Size="545,372" />
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== 6 ===== -->
+            <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource Card}" Tag="{Binding Text, ElementName=ResultText_5}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="2,0,0,8">
+                        <Border DockPanel.Dock="Left" Style="{StaticResource StepBox}">
+                            <TextBlock Text="6" Style="{StaticResource StepText}" />
+                        </Border>
+                        <Border x:Name="ResultBadge_5" DockPanel.Dock="Right" Style="{StaticResource Badge}" Background="#E07A6A">
+                            <TextBlock x:Name="ResultText_5" Text="NG" Foreground="#3D0F08" Style="{StaticResource BadgeText}" />
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="Weld Burn Mark Check" Style="{StaticResource Title}" />
+                            <TextBlock Text="Output Station" Style="{StaticResource Station}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Background="#121414">
+                        <controls:ImageControl x:Name="ImageControl_5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Size="545,372" />
+                    </Border>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
