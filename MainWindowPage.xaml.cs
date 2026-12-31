@@ -52,6 +52,7 @@ namespace UC10
         PlcConnection plc = new PlcConnection();
         DispatcherTimer timer = new DispatcherTimer();
         bool isProcessing = false;
+        private bool _plcConnected;
 
         private OverviewPage _overviewPage;
         private FoldingPage _foldingPage;
@@ -136,9 +137,10 @@ namespace UC10
             // ────────────────────────────────────────────────────────────────
 
             // PLC Connection
-            bool connected = plc.Connect();
-            if (connected)
+            _plcConnected = plc.Connect();
+            if (_plcConnected)
             {
+                SetVisionReady(false);   // clear any old value left in W0
                 MessageBox.Show("PLC Connected");
 
                 timer.Interval = TimeSpan.FromMilliseconds(100);
@@ -157,6 +159,22 @@ namespace UC10
 
             NavOverview.IsChecked = true;
             Loaded += (s, e) => NavigateTo("NavOverview");
+        }
+
+        // Writes 1 to W0 when the vision solution is loaded, otherwise 0
+        private void SetVisionReady(bool ready)
+        {
+            if (!_plcConnected)
+                return;
+
+            try
+            {
+                plc.Write("W0", ready ? 1 : 0);   // TODO: change to your PlcConnection write method
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to write W0: " + ex.Message);
+            }
         }
 
         private void VmSolution_OnWorkStatusEvent(ImvsSdkDefine.IMVS_MODULE_WORK_STAUS workStatusInfo)
@@ -244,6 +262,7 @@ namespace UC10
             var status = (int)proxyCrashInfo.nHasSolStatu;
             Dispatcher.BeginInvoke(new Action(() =>
             {
+                SetVisionReady(false);   // vision is no longer ready
                 MessageBox.Show("ProxyCrash!");
                 if (status == 0) { }       // no solution — clear
                 else if (status == 1) { }  // solution exists
@@ -252,24 +271,33 @@ namespace UC10
 
         private void MSolutionManager_OnSolutionLoadBeginCallBack(ImvsSdkDefine.IMVS_SOLUTION_LOAD_BEGEIN_INFO solutionLoadBeginInfo)
         {
+            Dispatcher.BeginInvoke(new Action(() => SetVisionReady(false)));
+
             PlatformSDKManager.CreateInstance().IsShow = true;
             PlatformSDKManager.CreateInstance().ProgressMessage = AppLocalizationService.GetLang("方案加载中");
         }
 
         private void MSolutionManager_OnSolutionLoadEndCallBack(ImvsSdkDefine.IMVS_SOLUTION_LOAD_END_INFO solutionLoadEndInfo)
         {
+            bool loaded = solutionLoadEndInfo.nStatus == 0;   // TODO: verify field name in your SDK
+
             Dispatcher.BeginInvoke(new Action(() =>
             {
+                PlatformSDKManager.CreateInstance().IsShow = false;
+                SetVisionReady(loaded);   // before the popup, so the PLC doesn't wait for OK
+
                 try
                 {
-                    VM.Controls.HikMessageBox.Show("Lang_LogTips", "Lang_SolLoadSuc", VM.Controls.MessageIcons.Ok, true);
+                    if (loaded)
+                        VM.Controls.HikMessageBox.Show("Lang_LogTips", "Lang_SolLoadSuc", VM.Controls.MessageIcons.Ok, true);
+                    else
+                        VM.Controls.HikMessageBox.Show(AppLocalizationService.GetLang("Lang_SolLoadErr") + " " + solutionLoadEndInfo.nStatus);
                 }
                 catch (Exception ex)
                 {
-                    VM.Controls.HikMessageBox.Show(AppLocalizationService.GetLang("Lang_SolLoadErr") + ex.ToString());
+                    MessageBox.Show(ex.ToString());
                 }
             }));
-            PlatformSDKManager.CreateInstance().IsShow = false;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -279,8 +307,17 @@ namespace UC10
 
         private async void LoadSolution()
         {
-            string strSolutionPath = "D:\\test_V4.4.0.sol";
-            await PlatformSDKManager.CreateInstance().LoadSolution(strSolutionPath);
+            try
+            {
+                string strSolutionPath = "D:\\test_V4.4.0.sol";
+                await PlatformSDKManager.CreateInstance().LoadSolution(strSolutionPath);
+            }
+            catch (Exception ex)
+            {
+                SetVisionReady(false);
+                PlatformSDKManager.CreateInstance().IsShow = false;
+                MessageBox.Show("Solution load failed: " + ex.Message);
+            }
         }
 
         bool isShutDown = false;
@@ -333,6 +370,8 @@ namespace UC10
 
         internal void ShutDown()
         {
+            SetVisionReady(false);
+
             PlatformSDKManager.CreateInstance().DestoryHandle(new Action(() =>
             {
                 Dispatcher.Invoke(() =>
@@ -499,8 +538,8 @@ namespace UC10
 
         /// <summary>
         /// Temporary stand-in so the shell is runnable before the real pages exist.
-        /// Delete once every page above has a real UserControl.351.6(day1 gloglo) 101.74(balai->batu kawan) 64 69.74
-        /// </summary>80.89+
+        /// Delete once every page above has a real UserControl.
+        /// </summary>
         private static UIElement PlaceholderPage(string pageName)
         {
             return new TextBlock
