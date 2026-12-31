@@ -3,13 +3,16 @@ using System.IO;
 using System.Net.Sockets;
 using System.Text;
 
-namespace UC10VisionSoftware
+namespace UC10
 {
     public class PlcConnection
     {
         private TcpClient client;
         private NetworkStream stream;
         private readonly object plcLock = new object();
+
+        // Use this one object everywhere in the app
+        public static PlcConnection Shared { get; } = new PlcConnection();
 
         // Change to 192.168.1.10 if that is really your PLC
         public string PlcIpAddress { get; set; } = "192.168.0.10";
@@ -64,7 +67,8 @@ namespace UC10VisionSoftware
         {
             lock (plcLock)
             {
-                if (stream == null)
+                // Connect automatically if there is no open connection
+                if (stream == null && !Connect())
                     return "Not Connected: " + LastError;
 
                 try
